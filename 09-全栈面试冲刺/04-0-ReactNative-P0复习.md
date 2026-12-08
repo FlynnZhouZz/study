@@ -185,3 +185,14 @@
 - [ ] 空尘里你做过的最难的一个 RN 问题是什么，怎么定位的？
 
 > 这场的杀手锏是「空尘从架构到发版都是我做的」。每个问题结尾都往空尘上带，可信度会明显高于纯背题。
+
+**参考答案**
+
+1. 旧架构 JS / Shadow / 原生三线程靠 Bridge 异步通信；新架构 JSI 同步直调、Fabric 渲染、TurboModules 懒加载、Codegen 生成接口。
+2. 原生启动 → 加载 Hermes bundle → 执行 JS → 渲染首屏 → 启动图淡出；优化：并行初始化、延迟非关键模块、启动图与首帧衔接。
+3. key、`getItemLayout`、`windowSize`、`memo`、分页、图片懒加载；红尘按天分组 + 年份分段 + 游标分页。
+4. Native Module 调原生方法，Native Component 嵌原生视图；权限被拒要解释用途并引导去设置。
+5. 热更能改 JS 与资源，不能改原生代码、权限、SDK；校验失败或启动失败回滚内置包。
+6. Android 用 env × dist 双维度 flavor，`applicationId` 按环境加后缀；iOS 用 TestFlight 灰度。
+7. 无 DOM / CSS、Flex 默认 column、单位是 dp、无同源策略、动画与调试方案不同。
+8. 例：空尘启动闪烁，原因是隐私 / 语言 / 模式串行读；改成 `Promise.all` 并行读、读完再渲染，启动图等导航 ready 后淡出。

@@ -169,3 +169,14 @@ UI dispatch(action)
 - [ ] 结合 CRM 讲一次工程化实践。
 
 > 二面问状态管理，本质是在问「你有没有架构判断」，不要只报库名。
+
+**参考答案**
+
+1. 组件本地 `useState`；跨组件 Context；全局业务 RTK；服务端数据 TanStack Query；URL 状态放 search params。
+2. value 新引用导致所有消费者重渲染；用 `useMemo` 稳定 value、拆分 Context、消费者下沉。
+3. dispatch → reducer → store 通知 → 渲染；RTK 用 `createSlice` 合并 action / reducer，内置 Immer。
+4. 服务端数据需要缓存、重试、失效、去重，Redux 手写成本高，查询库更合适。
+5. 路由级 `lazy` + `Suspense` 拆包；守卫放 layout / loader 统一处理，避免每页重复。
+6. Profiler 录制 → 找渲染原因 → 先修不必要渲染 → 再修昂贵渲染 → 压测对比。
+7. Vite 用原生 ESM + 预构建，开发启动快；Webpack 生态成熟、配置更灵活。
+8. CRM 用 TanStack Query + RTK + 统一响应 + AGENTS.md 约束 + lint / typecheck / test / build 四道验证。

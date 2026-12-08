@@ -203,3 +203,14 @@ countRef.current = count;
 - [ ] `memo` / `useMemo` / `useCallback` 各自解决什么，什么时候不该用。
 
 > 回答 React 问题时，最后一句尽量落到「我在 CRM / 空尘里是怎么用的」，这是二面最想听的。
+
+**参考答案**
+
+1. `setState` 调度 → render 构建 workInProgress 并 diff（可中断）→ commit 提交视图（不可中断）→ 浏览器绘制 → `useEffect`。
+2. Fiber 把递归调用栈变成链表，支持中断与优先级调度；current 与 workInProgress 双缓存交替；index key 在增删排序时错位，导致 state 与 DOM 复用错误。
+3. Hooks 挂在 Fiber 的 `memoizedState` 链表上，按调用顺序取用；闭包解法：函数式更新、补全依赖、用 ref 保存最新值。
+4. `useEffect` 绘制后异步执行；`useLayoutEffect` 绘制前同步执行；测量布局 / 防闪烁用后者，请求 / 订阅用前者。
+5. Context 的 value 每次新引用会让所有消费者重渲染；用 `useMemo` 稳定 value、拆分 Context、把消费者下沉。
+6. DevTools Profiler 看渲染原因与耗时 → 区分「次数多」和「单次重」→ memo / 稳定 props / 虚拟列表 / 防抖 / 懒加载。
+7. TanStack Query 管服务端缓存、重试、失效；Redux 管登录态、权限等客户端状态；服务端数据自己写缓存成本高。
+8. `memo` 跳过高价子组件渲染；`useMemo` 缓存值；`useCallback` 缓存函数引用；简单计算、props 不稳定时不该用。

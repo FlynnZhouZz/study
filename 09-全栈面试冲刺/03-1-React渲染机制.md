@@ -175,3 +175,13 @@ class ErrorBoundary extends React.Component {
 - [ ] 结合 CRM / 空尘讲一次渲染优化。
 
 > 渲染机制是 React 的地基，答得清楚，后面的 Hooks 和性能优化才有说服力。
+
+**参考答案**
+
+1. `setState` → 调度 → render（可中断，diff）→ commit（before mutation / mutation / layout）→ 绘制 → `useEffect`。
+2. Fiber 链表化支持中断与优先级；current / workInProgress 双缓存交替；key 帮 React 识别节点身份、复用 state 与视图。
+3. 用 index 当 key，删除第一项后后续 key 全部变化，React 会错误复用节点，出现输入框内容串行、动画错乱。
+4. React 18 自动合并事件、Promise、`setTimeout` 中的多次 setState；`flushSync` 强制同步刷新，但会阻塞。
+5. 受控由 state 驱动，适合校验与联动；非受控用 ref 取值，适合简单表单或非 React 集成。
+6. 错误边界只包住渲染与生命周期；事件、异步、SSR 错误不在 React 渲染调用栈里，捕获不到。
+7. 空尘行组件 `memo` + 稳定 key + 图片懒加载；CRM 筛选 / 搜索用 `useDeferredValue` 或防抖。

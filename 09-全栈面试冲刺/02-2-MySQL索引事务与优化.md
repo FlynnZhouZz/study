@@ -203,3 +203,14 @@ join (select id from customer order by id limit 100000, 20) t on c.id = t.id;
 - [ ] 结合 CRM 讲一次索引优化。
 
 > 回答 MySQL 题时，尽量带一个真实 SQL 或表结构，比背定义更有说服力。
+
+**参考答案**
+
+1. 聚簇索引叶子是整行数据，二级索引叶子是索引列 + 主键；二级索引查到主键后回聚簇索引取整行，就是回表。
+2. 以 `(a, b, c)` 为例：`a` 命中；`a + b` 命中；`a + b + c` 命中；`b` 不命中；`a + c` 只用到 `a`。
+3. 函数 / 运算、隐式类型转换、前置 `%like`、`or` 一侧无索引、`!=` / `not in`、排序与索引顺序不一致（任选 6 个）。
+4. 隐藏事务 ID + undo 版本链 + read view；RC 每次查询新建 read view，RR 首次查询后复用。
+5. 间隙锁锁住索引区间阻止插入；next-key lock = 行锁 + 间隙锁，RR 默认，用来处理当前读幻读。
+6. `select * from customer where id > 100000 order by id limit 20;`（或 `(created_at, id) < (?, ?)` 元组游标）。
+7. 慢日志 → `EXPLAIN` → 看 `type / key / rows / Extra` → 改索引或 SQL → 压测 → 加监控。
+8. CRM 客户列表按 `account_id + tag_id + status` 建联合索引，等值条件在前、范围在后；导出用 `chunk` 分批。

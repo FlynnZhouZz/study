@@ -191,3 +191,14 @@ return json(['code' => 0, 'message' => 'ok', 'data' => $data]);
 - [ ] 结合 CRM 讲一次完整接口链路。
 
 > 主栈题不要只背框架 API，要讲「我为什么这么分层、权限和事务落在哪」。
+
+**参考答案**
+
+1. 入口 `public/index.php` → 框架加载 → 应用初始化 / 多应用解析 → 全局中间件 → 路由 → 应用中间件 → 控制器 → 模型 / 服务 → 响应 → 中间件后置。
+2. 容器负责绑定、解析与自动注入；门面是静态代理，`__callStatic` 把调用转发到容器实例。
+3. `hasOne` 一对一；`hasMany` 一对多；`belongsTo` 从属；`belongsToMany` 多对多（如客户 - 标签）。
+4. `Db::transaction(function () { $order = Order::where('order_no', $no)->lock(true)->find(); /* 状态流转 */ });`
+5. 鉴权、权限、跨域、日志、限流 / 签名；顺序全局 → 应用 → 路由，后置逆序。
+6. N+1 是循环里逐条查关联；用 `with(['tags'])` 预加载，一次查完。
+7. 迁移文件入库 → `php think migrate:run` → `.env` 区分环境 → `composer install --no-dev` → 清缓存。
+8. CORS → 日志 → 鉴权 → 权限 → 控制器校验 → 服务 / 事务 → 统一响应。
