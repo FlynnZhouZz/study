@@ -380,6 +380,12 @@
           "name": "08-工具",
           "visibility": "public",
           "summary": "08-工具"
+        },
+        {
+          "path": "05-VSCode",
+          "name": "05-VSCode",
+          "visibility": "public",
+          "summary": ""
         }
       ]
     },
@@ -406,6 +412,19 @@
           "name": "99-手册",
           "visibility": "public",
           "summary": "99-手册"
+        }
+      ]
+    },
+    {
+      "path": "09-全栈面试冲刺",
+      "name": "09-全栈面试冲刺",
+      "visibility": "public",
+      "books": [
+        {
+          "path": "",
+          "name": "09-全栈面试冲刺",
+          "visibility": "public",
+          "summary": ""
         }
       ]
     }
